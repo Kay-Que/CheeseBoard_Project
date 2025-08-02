@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CheeseBoard 🍕 Dashboard</title>
+  <link rel="stylesheet" href="styl.css" />
+
+  <!-- ✅ Include PapaParse for CSV parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="parse.js"></script>
+
+</head>
+<body>
+  <div class="sidebar">
+    <h1 class="logo">🍕</h1>
+    <h2>CheeseBoard Rating Dash</h2>
+    <ul>
+      <li><a href="table.html" class="active">📋 Table</a></li>
+      <li><a href="bar.html">📊 Bar Chart</a></li>
+      <li><a href="pie.html">🥧 Pie Chart</a></li>
+      <li><a href="line.html">📈 Line Chart</a></li>
+      <!-- Theme Toggle Button -->
+      <button class="toggle-theme" onclick="toggleTheme()">🌙</button>
+    </ul>
+  </div>
+
+  <div class="main">
+    <h2>📋 Pizza Outlet Details – Tabular View</h2>
+
+    <!-- ✅ Correct ID for file input -->
+    <label class="upload-btn">
+      📁 Choose CSV File
+      <input type="file" id="upload-csv-table" hidden />
+    </label>
+    <span id="file-name-table">No file selected</span>
+
+    <div id="table-container"></div>
+  </div>
+
+  <!-- ✅ Script to handle file upload and table display -->
+  <script>
+    document.getElementById("upload-csv-table").addEventListener("change", function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      document.getElementById("file-name-table").textContent = file.name;
+
+      Papa.parse(file, {
+      header: true,
+      skipEmptyLines: true,
+      complete: function(results) {
+    const data = results.data;
+    updateSummaryPanel(data); // ✅ Add this line
+    const container = document.getElementById("table-container");
+
+    if (!data.length) {
+      container.innerHTML = "<p>No data found in the file.</p>";
+      return;
+    }
+
+    let table = "<table><thead><tr>";
+    Object.keys(data[0]).forEach(col => {
+      table += `<th>${col}</th>`;
+    });
+    table += "</tr></thead><tbody>";
+    data.forEach(row => {
+      table += "<tr>";
+      Object.values(row).forEach(val => {
+        table += `<td>${val}</td>`;
+      });
+      table += "</tr>";
+    });
+    table += "</tbody></table>";
+
+    container.innerHTML = table;
+
+    // ✅ Add this line to update summary panel!
+    updateSummaryStats(data);
+  }
+});
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+
+    window.onload = function () {
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+      }
+    };
+  </script>
+
+<div id="summary-placeholder"></div>
+
+
+
+<script>
+  fetch('summary.html')
+    .then(response => response.text())
+    .then(html => {
+      document.getElementById('summary-placeholder').innerHTML = html;
+    });
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="parse.js"></script>
+
+</body>
+</html>  

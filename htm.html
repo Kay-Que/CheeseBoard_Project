@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🍕 CheeseBoard – Dashboard</title>
+  <link rel="stylesheet" href="styl.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+
+  <!-- Sidebar Navigation -->
+  <div class="sidebar">
+    <h1 class="logo">🍕</h1>
+    <h2>CheeseBoard</h2>
+    <ul>
+      <li><a href="table.html">📋 Table</a></li>
+      <li><a href="bar.html">📊 Bar Chart</a></li>
+      <li><a href="pie.html">🥧 Pie Chart</a></li>
+      <li><a href="line.html">📈 Line Chart</a></li>
+    </ul>
+    <button class="toggle-theme" onclick="toggleTheme()">🌙</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <h2>📊 CheeseBoard – Dashboard Overview</h2>
+
+    <!-- Upload Section -->
+    <div class="upload-section">
+      <label for="upload-csv" class="upload-btn">📁 Choose CSV File</label>
+      <input type="file" id="upload-csv" accept=".csv" hidden />
+      <span id="file-name">No file selected</span>
+    </div>
+
+    <!-- Table View -->
+    <h3>📋 Pizza Outlet Details – Tabular View</h3>
+    <div id="table-container"></div>
+
+    <!-- Pie Chart View -->
+    <h3>🥧 Pizza Cuisine Distribution – Pie Chart</h3>
+    <div class="chart-container">
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <!-- Bar Chart View -->
+    <h3>📊 Average Ratings by Cuisine Type – Bar Chart</h3>
+    <div class="chart-container">
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <!-- Line Chart View -->
+    <h3>📈 Pizza Rating Trends Over Time – Line Chart</h3>
+    <div class="chart-container">
+      <canvas id="lineChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Theme & Upload Scripts -->
+  <!-- Theme Script -->
+<script>
+  function toggleTheme() {
+    document.body.classList.toggle('dark');
+    localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+  }
+
+  window.onload = function () {
+    if (localStorage.getItem("theme") === "dark") {
+      document.body.classList.add("dark");
+    }
+  };
+</script>
+
+<!-- CSV and Charts Handler -->
+<script src="parse.js"></script>
+
+<div id="summary-placeholder"></div>
+
+
+
+<script>
+  fetch('summary.html')
+    .then(response => response.text())
+    .then(html => {
+      document.getElementById('summary-placeholder').innerHTML = html;
+    });
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="parse.js"></script>
+
+</body>
+</html>  

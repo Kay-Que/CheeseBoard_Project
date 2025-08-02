@@ -1,0 +1,274 @@
+/* Base Reset and Layout */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  background-color: #fffdf6;
+  margin: 0;
+  color: #333;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.sidebar {
+  width: 230px;
+  background-color: #650909; /* Tomato sauce red */
+  color: #fffbe9;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.sidebar h1.logo {
+  font-size: 42px;
+  text-align: center;
+  margin: 0;
+  color: #ffd700; /* Gold-like accent */
+}
+
+.sidebar h2 {
+  text-align: center;
+  font-size: 16px;
+  margin: 10px 0 30px 0;
+  font-weight: normal;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  margin: 20px 0;
+}
+
+.sidebar ul li a {
+  color: #ffecc2;
+  text-decoration: none;
+  font-size: 16px;
+  display: block;
+  padding: 10px 15px;
+  border-radius: 6px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar ul li a:hover {
+  background-color: #ff8800;
+  color: #fff;
+}
+
+.sidebar ul li a.active {
+  background-color: #e07739;
+  font-weight: bold;
+  color: #fff;
+}
+
+.main {
+  margin-left: 220px;
+  padding: 30px;
+  min-height: 100vh;
+  background-color: #fffdf6;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Upload Button and Section */
+.upload-section {
+  margin: 20px 0;
+}
+
+.upload-btn {
+  padding: 10px 20px;
+  background-color: #d64545;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-block;
+  transition: background-color 0.3s;
+}
+
+.upload-btn:hover {
+  background-color: #c03838;
+}
+
+input[type="file"] {
+  background-color: #f0f0f0;
+  color: #000;
+  border: 1px solid #ccc;
+  padding: 8px;
+  border-radius: 5px;
+}
+
+input[type="file"]::file-selector-button {
+  background-color: #e07739;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+input[type="file"]::file-selector-button:hover {
+  background-color: #d0652c;
+}
+
+/* Chart and Table Styles */
+.chart-container {
+  max-width: 600px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  margin-top: 20px;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  text-align: left;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+th {
+  background-color: #f9f4ea;
+}
+
+/* Content */
+.content {
+  margin-left: 220px;
+  padding: 20px;
+  width: calc(100% - 220px);
+  box-sizing: border-box;
+}
+
+/* Dark Mode */
+body.dark {
+  background-color: #222;
+  color: #e0e0e0;
+}
+
+body.dark .sidebar {
+  background-color: #5b2916;
+  color: #f0e3ce;
+}
+
+body.dark .sidebar ul li a {
+  color: #e4d3bd;
+}
+
+body.dark .sidebar ul li a:hover {
+  background-color: #723723;
+  color: #ffffff;
+}
+
+body.dark .sidebar ul li a.active {
+  background-color: #a94c3a;
+  color: #fff;
+}
+
+body.dark .upload-btn {
+  background-color: #b84343;
+  color: #fff;
+}
+
+body.dark .upload-btn:hover {
+  background-color: #a13939;
+}
+
+body.dark .main,
+body.dark .content {
+  background-color: #222;
+  color: #ffffff;
+}
+
+body.dark .chart-container,
+body.dark table,
+body.dark th,
+body.dark td {
+  background-color: #2a2a2a;
+  color: #ffffff;
+  border-color: #444;
+}
+
+body.dark th {
+  background-color: #333333;
+}
+
+/* Theme Toggle Button */
+.toggle-theme {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background-color: transparent;
+  border: none;
+  font-size: 22px;
+  color: white;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.toggle-theme:hover {
+  color: #ffd700;
+}
+
+/* Smooth Transitions */
+body,
+.sidebar,
+.content,
+.chart-container,
+table,
+th,
+td,
+input[type="file"],
+input[type="file"]::file-selector-button {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+}  
+
+/* Summary Right Section */
+
+.summary-panel {
+  position: fixed;
+  right: 10px;
+  top: 80px;
+  width: 250px;
+  background-color: #eeb25e;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  z-index: 10;
+  font-family: sans-serif;
+}
+.summary-panel h3 {
+  margin-top: 0;
+}
+.summary-panel ul {
+  list-style: none;
+  padding: 0;
+}
+.summary-panel li {
+  margin-bottom: 8px;
+}
+
+
+/* Summary Panel - Dark Mode Support */
+body.dark .summary-panel {
+  background-color: #713720;
+  border-color: #512919;
+  color: #e0e0e0;
+  box-shadow: 0 0 10px rgba(0,0,0,0.7);
+}
+
+body.dark .summary-panel h3,
+body.dark .summary-panel li {
+  color: #e0e0e0;
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🥧 Pie Chart – Dashboard</title>
+  <link rel="stylesheet" href="styl.css" />
+
+  <!-- Chart.js + Datalabels plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h1 class="logo">🍕</h1>
+    <h2>Rating Dashboard</h2>
+    <ul>
+      <li><a href="table.html">📋 Table</a></li>
+      <li><a href="bar.html">📊 Bar Chart</a></li>
+      <li><a href="pie.html" class="active">🥧 Pie Chart</a></li>
+      <li><a href="line.html">📈 Line Chart</a></li>
+      <button class="toggle-theme" onclick="toggleTheme()">🌙</button>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <h2>🥧 Average Rating by Cuisine – Pie Chart</h2>
+
+    <div class="upload-section">
+      <label for="upload-csv-pie" class="upload-btn">📁 Choose CSV File</label>
+      <input type="file" id="upload-csv-pie" accept=".csv" hidden />
+      <span id="file-name">No file selected</span>
+    </div>
+
+    <div class="chart-container" style="max-width: 600px; margin-top: 20px;">
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Live Summary Placeholder -->
+  <div id="summary-placeholder"></div>
+
+  <!-- Load Summary HTML -->
+  <script>
+    fetch('summary.html')
+      .then(response => response.text())
+      .then(html => {
+        document.getElementById('summary-placeholder').innerHTML = html;
+      });
+  </script>
+
+  <!-- PapaParse, Chart Rendering, Live Summary -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="parse.js"></script>
+
+  <!-- Local Theme and Chart Logic -->
+  <script>
+    let pieChart; // Global to allow destroy on re-render
+
+    document.getElementById("upload-csv-pie").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      document.getElementById("file-name").textContent = file.name;
+
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: function (results) {
+          const data = results.data;
+          updateSummaryPanel(data); // ✅ Add this line
+          const cuisineRatings = {};
+
+          data.forEach(row => {
+            const cuisine = row["Cuisine"];
+            const rating = parseFloat(row["Rating"]);
+            if (!isNaN(rating) && cuisine) {
+              if (!cuisineRatings[cuisine]) {
+                cuisineRatings[cuisine] = { total: 0, count: 0 };
+              }
+              cuisineRatings[cuisine].total += rating;
+              cuisineRatings[cuisine].count += 1;
+            }
+          });
+
+          const labels = Object.keys(cuisineRatings);
+          const averages = labels.map(label =>
+            (cuisineRatings[label].total / cuisineRatings[label].count).toFixed(1)
+          );
+
+          const colors = [
+            '#F66D44', '#FEAE65', '#FFCE56', '#AADEA7', '#64C2A6',
+            '#EC6B56', '#26C6DA', '#FFC154', '#F66D44', '#47B39C'
+          ];
+
+          // Destroy old chart if exists
+          if (pieChart) {
+            pieChart.destroy();
+          }
+
+          const ctx = document.getElementById("pieChart").getContext("2d");
+          pieChart = new Chart(ctx, {
+            type: "pie",
+            data: {
+              labels: labels,
+              datasets: [{
+                data: averages,
+                backgroundColor: colors.slice(0, labels.length)
+              }]
+            },
+            options: {
+              responsive: true,
+              plugins: {
+                datalabels: {
+                  formatter: (value, ctx) => {
+                    return ctx.chart.data.labels[ctx.dataIndex] + "\n⭐ " + value;
+                  },
+                  color: "#fff",
+                  font: {
+                    weight: 'bold',
+                    size: 12
+                  }
+                },
+                legend: {
+                  position: 'bottom'
+                }
+              }
+            },
+            plugins: [ChartDataLabels]
+          });
+        }
+      });
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+
+    window.onload = function () {
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+      }
+    };
+  </script>
+</body>
+</html>

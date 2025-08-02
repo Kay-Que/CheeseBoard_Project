@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>📊 Bar Chart – Dashboard</title>
+  <link rel="stylesheet" href="styl.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h1 class="logo">🍕</h1>
+    <h2>Rating Dashboard</h2>
+    <ul>
+      <li><a href="table.html">📋 Table</a></li>
+      <li><a href="bar.html" class="active">📊 Bar Chart</a></li>
+      <li><a href="pie.html">🥧 Pie Chart</a></li>
+      <li><a href="line.html">📈 Line Chart</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <h2>📊 Average Ratings by Cuisine Type – Bar Chart</h2>
+
+    <div class="upload-section">
+      <label for="upload-csv-bar" class="upload-btn">📁 Choose CSV File</label>
+      <input type="file" id="upload-csv-bar" accept=".csv" hidden />
+      <span id="file-name">No file selected</span>
+      <button class="toggle-theme" onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <div class="chart-container">
+      <canvas id="barChart" width="600" height="400"></canvas>
+    </div>
+  </div>
+
+  <!-- Required Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+  <!-- Main Script -->
+  <script>
+    document.getElementById("upload-csv-bar").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      document.getElementById("file-name").textContent = file.name;
+
+      Papa.parse(file, {
+        header: true,
+        skipEmptyLines: true,
+        complete: function (results) {
+          const data = results.data;
+          updateSummaryPanel(data); // ✅ Add this line
+          const ratings = {};
+          data.forEach(row => {
+           const cuisine = row["Cuisine"];
+           const rating = parseFloat(row["Rating"]);
+
+            if (!isNaN(rating)) {
+              if (!ratings[cuisine]) ratings[cuisine] = { total: 0, count: 0 };
+              ratings[cuisine].total += rating;
+              ratings[cuisine].count += 1;
+            }
+          });
+
+          const labels = Object.keys(ratings);
+          const averages = labels.map(label => (ratings[label].total / ratings[label].count));
+          const colors = [
+            '#F66D44', '#FEAE65', '#FFCE56', '#AADEA7', '#64C2A6',
+            '#EC6B56', '#26C6DA', '#FFC154', '#F66D44', '#47B39C'
+          ];
+
+          new Chart(document.getElementById("barChart"), {
+            type: 'bar',
+            data: {
+              labels: labels,
+              datasets: [{
+                label: "Average Rating",
+                data: averages,
+                backgroundColor: colors
+              }]
+            },
+            options: {
+              responsive: true,
+              scales: {
+                x: {
+                  title: {
+                    display: true,
+                    text: "Cuisine Types",
+                    font: { size: 16 }
+                  }
+                },
+                y: {
+                  beginAtZero: true,
+                  title: {
+                    display: true,
+                    text: "Average Rating",
+                    font: { size: 16 }
+                  },
+                  max: 5
+                }
+              },
+              plugins: {
+                datalabels: {
+                  anchor: 'end',
+                  align: 'top',
+                  color: '#000',
+                  font: {
+                    weight: 'bold'
+                  },
+                  formatter: (value) => `⭐ ${value.toFixed(1)}`
+                },
+                legend: { display: false }
+              }
+            },
+            plugins: [ChartDataLabels]
+          });
+        }
+      });
+    });
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark');
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+
+    window.onload = function () {
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+      }
+    };
+  </script>
+
+  <div id="summary-placeholder"></div>
+
+<script>
+  fetch('summary.html')
+    .then(response => response.text())
+    .then(html => {
+      document.getElementById('summary-placeholder').innerHTML = html;
+    });
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="parse.js"></script>
+
+</body>
+</html>   
